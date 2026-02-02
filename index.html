@@ -1,0 +1,659 @@
+﻿<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Deutsch im Alltag – Story-Spiel A2: Der verpasste Termin</title>
+  <style>
+    :root{
+      --bg1:#f7f1e8;
+      --bg2:#efe1d0;
+      --ink:#1e1f22;
+      --muted:#6b6f76;
+      --brand:#6e1f2b;
+      --brand2:#3a1118;
+      --card:#ffffff;
+      --ok:#1f8f4a;
+      --bad:#c62828;
+      --shadow: 0 14px 40px rgba(16,16,24,.12);
+      --r:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Noto Sans";
+      color:var(--ink);
+      background: radial-gradient(900px 520px at 18% 0%, #fff 0%, var(--bg1) 48%, var(--bg2) 100%);
+      padding:20px;
+    }
+    .wrap{max-width:980px;margin:0 auto}
+    .top{
+      display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+      margin-bottom:14px;
+    }
+    .brand{
+      display:flex;gap:12px;align-items:center;
+    }
+    .logo{
+      width:44px;height:44px;border-radius:14px;
+      background: linear-gradient(140deg, var(--brand), var(--brand2));
+      display:grid;place-items:center;
+      color:#fff;font-weight:900;letter-spacing:.4px;
+      box-shadow: 0 10px 26px rgba(110,31,43,.28);
+      user-select:none;
+    }
+    h1{margin:0;font-size:clamp(18px,2.4vw,24px);line-height:1.15}
+    .sub{margin:3px 0 0 0;color:var(--muted);font-size:13.5px}
+
+    .pillrow{display:flex;gap:10px;flex-wrap:wrap}
+    .pill{
+      display:flex;gap:8px;align-items:center;
+      padding:8px 10px;border-radius:999px;
+      background: rgba(255,255,255,.75);
+      border:1px solid rgba(110,31,43,.18);
+      box-shadow: 0 6px 18px rgba(16,16,24,.08);
+      font-size:13px;user-select:none;
+    }
+    .dot{width:10px;height:10px;border-radius:999px;background:var(--brand);box-shadow:0 0 0 3px rgba(110,31,43,.12)}
+    .pill b{font-variant-numeric: tabular-nums}
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:16px;
+      align-items:start;
+    }
+    @media (max-width:920px){ .grid{grid-template-columns:1fr} }
+
+    .card{
+      background:var(--card);
+      border-radius:var(--r);
+      box-shadow:var(--shadow);
+      border:1px solid rgba(110,31,43,.12);
+      overflow:hidden;
+    }
+    .head{
+      padding:16px 18px;
+      background: linear-gradient(180deg, rgba(110,31,43,.08), rgba(110,31,43,0));
+      border-bottom:1px solid rgba(110,31,43,.10);
+      display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+    }
+    .chip{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:7px 10px;border-radius:999px;
+      background: rgba(110,31,43,.10);
+      border:1px solid rgba(110,31,43,.18);
+      color: var(--brand);
+      font-size:12.5px;font-weight:900;
+    }
+    .chip.gray{
+      color:#2b2b2d;background: rgba(0,0,0,.04);
+      border:1px solid rgba(0,0,0,.08);font-weight:800;
+    }
+
+    .scene{padding:16px 18px 10px 18px}
+    .title{margin:0 0 8px 0;font-size:15px;font-weight:900}
+    .text{
+      margin:0;
+      padding:12px 12px;
+      border-radius:14px;
+      background: rgba(0,0,0,.03);
+      border:1px solid rgba(0,0,0,.06);
+      line-height:1.45;
+      font-size:15px;
+      white-space:pre-wrap;
+    }
+
+    .choices{padding:10px 18px 18px 18px;display:grid;gap:10px}
+    button.choice{
+      width:100%;
+      text-align:left;
+      border:1px solid rgba(0,0,0,.12);
+      background: rgba(255,255,255,.92);
+      padding:12px 14px;
+      border-radius:16px;
+      font-weight:800;
+      cursor:pointer;
+      transition: transform .06s ease, box-shadow .12s ease, border-color .12s ease;
+      box-shadow: 0 8px 18px rgba(16,16,24,.06);
+    }
+    button.choice:hover{border-color: rgba(110,31,43,.35)}
+    button.choice:active{transform:scale(.99)}
+
+    .status{
+      margin:0 18px 16px 18px;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(0,0,0,.10);
+      background: rgba(0,0,0,.02);
+      display:flex;gap:10px;align-items:flex-start;
+      font-size:14px;line-height:1.35;
+    }
+    .status .icon{
+      width:18px;height:18px;border-radius:6px;
+      display:grid;place-items:center;
+      font-weight:900;flex:0 0 auto;margin-top:1px;
+    }
+    .status.ok{border-color: rgba(31,143,74,.25); background: rgba(31,143,74,.08); color:#0f4d27;}
+    .status.ok .icon{background: rgba(31,143,74,.22); color:#0f4d27;}
+    .status.bad{border-color: rgba(198,40,40,.25); background: rgba(198,40,40,.08); color:#5b1111;}
+    .status.bad .icon{background: rgba(198,40,40,.22); color:#5b1111;}
+
+    .side{padding:16px 18px 18px 18px}
+    .side h3{margin:0 0 10px 0;font-size:15px}
+    .bar{width:100%;height:14px;border-radius:999px;background: rgba(0,0,0,.08);overflow:hidden;border:1px solid rgba(0,0,0,.06)}
+    .bar>div{height:100%;width:0%;border-radius:999px;background: linear-gradient(90deg, var(--brand), #c67b5b);transition: width .3s ease;}
+    .stats{
+      display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;
+    }
+    .stat{
+      border-radius:14px;padding:10px 10px;
+      border:1px solid rgba(0,0,0,.08);
+      background: rgba(255,255,255,.55);
+      font-size:13px;color:#2b2b2d;
+    }
+    .stat b{font-variant-numeric: tabular-nums}
+
+    .small{
+      margin-top:12px;color:var(--muted);font-size:12.5px;line-height:1.35;
+    }
+
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .btn{
+      border:0;border-radius:999px;
+      padding:11px 14px;
+      font-weight:900;letter-spacing:.2px;
+      cursor:pointer;font-size:13.5px;
+      transition: transform .06s ease, opacity .15s ease;
+      user-select:none;
+    }
+    .btn:active{transform:scale(.98)}
+    .btn.primary{
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      color:#fff; box-shadow: 0 10px 26px rgba(110,31,43,.22);
+    }
+    .btn.ghost{
+      background: rgba(0,0,0,.04);
+      color:#1d1d1f;border: 1px solid rgba(0,0,0,.10);
+    }
+    .footerNote{
+      margin-top:10px;
+      padding:10px 10px;
+      border-radius:14px;
+      border:1px dashed rgba(110,31,43,.25);
+      background: rgba(110,31,43,.05);
+      color:#3a1118;
+      font-size:12.5px;
+      line-height:1.35;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <div class="logo">DIA</div>
+        <div>
+          <h1>Story-Spiel A2: Der verpasste Termin</h1>
+          <p class="sub">Du bist unterwegs. Triff Entscheidungen. Schaffst du den Termin?</p>
+        </div>
+      </div>
+
+      <div class="pillrow">
+        <div class="pill"><span class="dot"></span> Zeit: <b id="time">30</b> min</div>
+        <div class="pill"><span class="dot"></span> Stress: <b id="stress">0</b>/5</div>
+        <div class="pill"><span class="dot"></span> Punkte: <b id="points">0</b></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="head">
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <span class="chip gray" id="sceneLabel">Szene 1/6</span>
+            <span class="chip" id="placeLabel">Unterwegs</span>
+          </div>
+          <span class="chip gray" id="goalLabel">Ziel: pünktlich sein</span>
+        </div>
+
+        <div class="scene">
+          <p class="title" id="sceneTitle">—</p>
+          <p class="text" id="sceneText">—</p>
+        </div>
+
+        <div class="choices" id="choices"></div>
+
+        <div class="status" id="statusBox" style="display:none">
+          <div class="icon" id="statusIcon">i</div>
+          <div id="statusText"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="side">
+          <h3>Spielstand</h3>
+          <div class="bar"><div id="barFill"></div></div>
+
+          <div class="stats">
+            <div class="stat">✅ Gute Entscheidungen: <b id="good">0</b></div>
+            <div class="stat">❌ Schlechte Entscheidungen: <b id="bad">0</b></div>
+            <div class="stat">🧩 Szenen: <b id="seen">1</b>/6</div>
+            <div class="stat">🎯 Ende: <b id="ending">offen</b></div>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" id="restartBtn">Neu starten</button>
+            <button class="btn ghost" id="skipBtn" title="Nur fürs Testen">Zur nächsten Szene</button>
+          </div>
+
+          <div class="footerNote">
+            <b>A2-Regel:</b> Du klickst nur Antworten. Keine Texteingabe.
+            <br>Du lernst: höflich reagieren, kurz erklären, ruhig bleiben.
+          </div>
+
+          <p class="small">
+            Tipp: Für Unterricht kannst du nach jeder Szene kurz stoppen und die besten Sätze laut sprechen lassen.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // -----------------------------
+  // Mini-Story: 6 Szenen
+  // Mechanik:
+  // - Zeit (Start 30 min): muss am Ende >= 0 sein
+  // - Stress (0..5): bei 5 => Fail-Ende
+  // - Punkte: + bei guten Entscheidungen
+  // -----------------------------
+
+  const game = {
+    sceneIndex: 0,
+    time: 30,
+    stress: 0,
+    points: 0,
+    good: 0,
+    bad: 0,
+    ending: "offen"
+  };
+
+  const scenes = [
+    {
+      place: "Zu Hause",
+      title: "Du gehst los",
+      text:
+`Du hast um 10:00 Uhr einen wichtigen Termin.
+Jetzt ist es 09:30 Uhr.
+
+Du willst pünktlich sein.
+Was machst du?`,
+      choices: [
+        {
+          label: "Ich gehe jetzt sofort los.",
+          good: true,
+          delta: { time: +0, stress: +0, points: +2 },
+          feedback: "Sehr gut. Du startest ohne Stress."
+        },
+        {
+          label: "Ich trinke erst noch einen Kaffee. Nur kurz.",
+          good: false,
+          delta: { time: -5, stress: +1, points: -1 },
+          feedback: "Oh oh. Du verlierst Zeit."
+        },
+        {
+          label: "Ich suche erst noch mein Handy. Ich finde es nicht.",
+          good: false,
+          delta: { time: -7, stress: +2, points: -2 },
+          feedback: "Das kostet Zeit und macht Stress."
+        }
+      ]
+    },
+    {
+      place: "Straße",
+      title: "Die Baustelle",
+      text:
+`Du bist unterwegs. Plötzlich: eine Baustelle.
+Der Weg ist länger.
+
+Was sagst du (zu dir selbst)?`,
+      choices: [
+        {
+          label: "Okay. Ich gehe schneller, aber ruhig.",
+          good: true,
+          delta: { time: -3, stress: +0, points: +2 },
+          feedback: "Gute Strategie: schneller, aber nicht panisch."
+        },
+        {
+          label: "Ich bin wütend. Das ist eine Katastrophe!",
+          good: false,
+          delta: { time: -3, stress: +2, points: -1 },
+          feedback: "Wut bringt nichts. Stress steigt."
+        },
+        {
+          label: "Egal. Ich gehe extra langsam.",
+          good: false,
+          delta: { time: -6, stress: +1, points: -2 },
+          feedback: "Dann wird es knapp mit der Zeit."
+        }
+      ]
+    },
+    {
+      place: "Bushaltestelle",
+      title: "Der Bus kommt nicht",
+      text:
+`Du wartest auf den Bus. Der Bus kommt nicht.
+Du siehst auf die Uhr.
+
+Was machst du?`,
+      choices: [
+        {
+          label: "Ich nehme ein Tuk-Tuk/Taxi.",
+          good: true,
+          delta: { time: -2, stress: +0, points: +2 },
+          feedback: "Sehr gut. Du sparst Zeit."
+        },
+        {
+          label: "Ich warte einfach weiter.",
+          good: false,
+          delta: { time: -6, stress: +1, points: -1 },
+          feedback: "Riskant. Du verlierst Zeit."
+        },
+        {
+          label: "Ich laufe schnell zu Fuß.",
+          good: true,
+          delta: { time: -4, stress: +1, points: +1 },
+          feedback: "Okay. Du bist aktiv, aber es ist anstrengend."
+        }
+      ]
+    },
+    {
+      place: "Unterwegs",
+      title: "Der Anruf",
+      text:
+`Du bekommst einen Anruf.
+Die Person sagt: „Wo bist du?“
+Du bist noch unterwegs.
+
+Was antwortest du?`,
+      choices: [
+        {
+          label: "Ich bin unterwegs. Ich komme gleich. Entschuldige bitte.",
+          good: true,
+          delta: { time: +0, stress: +0, points: +2 },
+          feedback: "Sehr gut: kurz, freundlich, klar."
+        },
+        {
+          label: "Keine Ahnung. Frag nicht so viel!",
+          good: false,
+          delta: { time: +0, stress: +2, points: -2 },
+          feedback: "Schlechte Kommunikation. Stress steigt."
+        },
+        {
+          label: "Ich komme später, weil Baustelle und Bus.",
+          good: true,
+          delta: { time: +0, stress: +0, points: +1 },
+          feedback: "Okay. Du erklärst den Grund (A2 reicht)."
+        }
+      ]
+    },
+    {
+      place: "Vor dem Gebäude",
+      title: "Du bist fast da",
+      text:
+`Du siehst das Gebäude. Du bist fast da.
+Aber du bist ein bisschen außer Atem.
+
+Was machst du?`,
+      choices: [
+        {
+          label: "Ich atme kurz durch und gehe dann rein.",
+          good: true,
+          delta: { time: -1, stress: +0, points: +2 },
+          feedback: "Gut. Ruhig bleiben hilft."
+        },
+        {
+          label: "Ich renne sofort rein. Schnell!",
+          good: false,
+          delta: { time: +0, stress: +2, points: -1 },
+          feedback: "Rennen macht oft mehr Stress."
+        },
+        {
+          label: "Ich schreibe eine kurze Nachricht: „Bin gleich da.“",
+          good: true,
+          delta: { time: -1, stress: +0, points: +2 },
+          feedback: "Sehr gut. Das ist höflich und klar."
+        }
+      ]
+    },
+    {
+      place: "Empfang",
+      title: "Der letzte Moment",
+      text:
+`Du bist am Empfang.
+Die Person fragt: „Hast du einen Termin?“
+
+Was sagst du?`,
+      choices: [
+        {
+          label: "Ja, ich habe um zehn Uhr einen Termin. Mein Name ist …",
+          good: true,
+          delta: { time: +0, stress: +0, points: +2 },
+          feedback: "Perfekt. So klingt es ruhig und professionell."
+        },
+        {
+          label: "Ich weiß nicht. Ich bin hier, weil ich hier bin.",
+          good: false,
+          delta: { time: +0, stress: +2, points: -2 },
+          feedback: "Das ist unklar. Stress steigt."
+        },
+        {
+          label: "Ja. Entschuldigung, ich war wegen der Baustelle etwas später.",
+          good: true,
+          delta: { time: +0, stress: +0, points: +2 },
+          feedback: "Sehr gut: kurz entschuldigen, Grund nennen."
+        }
+      ]
+    }
+  ];
+
+  // -----------------------------
+  // UI hooks
+  // -----------------------------
+  const elTime = document.getElementById("time");
+  const elStress = document.getElementById("stress");
+  const elPoints = document.getElementById("points");
+
+  const elSceneLabel = document.getElementById("sceneLabel");
+  const elPlaceLabel = document.getElementById("placeLabel");
+  const elSceneTitle = document.getElementById("sceneTitle");
+  const elSceneText = document.getElementById("sceneText");
+  const elChoices = document.getElementById("choices");
+
+  const elStatusBox = document.getElementById("statusBox");
+  const elStatusText = document.getElementById("statusText");
+  const elStatusIcon = document.getElementById("statusIcon");
+
+  const elBarFill = document.getElementById("barFill");
+  const elGood = document.getElementById("good");
+  const elBad = document.getElementById("bad");
+  const elSeen = document.getElementById("seen");
+  const elEnding = document.getElementById("ending");
+
+  const restartBtn = document.getElementById("restartBtn");
+  const skipBtn = document.getElementById("skipBtn");
+
+  function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
+
+  function showStatus(type, msg){
+    elStatusBox.style.display = "flex";
+    elStatusBox.classList.remove("ok","bad");
+    if(type === "ok"){
+      elStatusBox.classList.add("ok");
+      elStatusIcon.textContent = "✓";
+    }else{
+      elStatusBox.classList.add("bad");
+      elStatusIcon.textContent = "✕";
+    }
+    elStatusText.textContent = msg;
+  }
+
+  function updateHUD(){
+    elTime.textContent = String(game.time);
+    elStress.textContent = String(game.stress);
+    elPoints.textContent = String(game.points);
+
+    elGood.textContent = String(game.good);
+    elBad.textContent = String(game.bad);
+    elSeen.textContent = String(game.sceneIndex + 1);
+    elEnding.textContent = game.ending;
+
+    const pct = Math.round(((game.sceneIndex) / scenes.length) * 100);
+    elBarFill.style.width = `${pct}%`;
+  }
+
+  function renderScene(){
+    // End checks
+    if(game.stress >= 5){
+      game.ending = "❌ Game Over";
+      return renderEnd(
+        "Game Over: Zu viel Stress",
+        `Du bist sehr gestresst. Du kannst nicht ruhig sprechen.
+Du verpasst den Termin.
+
+Tipp (A2): Atmen. Kurz sprechen. Höflich bleiben.`,
+        false
+      );
+    }
+    if(game.sceneIndex >= scenes.length){
+      return finalize();
+    }
+
+    const s = scenes[game.sceneIndex];
+    elSceneLabel.textContent = `Szene ${game.sceneIndex+1}/${scenes.length}`;
+    elPlaceLabel.textContent = s.place;
+    elSceneTitle.textContent = s.title;
+    elSceneText.textContent = s.text;
+
+    elChoices.innerHTML = "";
+    elStatusBox.style.display = "none";
+
+    s.choices.forEach((c) => {
+      const btn = document.createElement("button");
+      btn.className = "choice";
+      btn.textContent = c.label;
+      btn.addEventListener("click", () => choose(c));
+      elChoices.appendChild(btn);
+    });
+
+    updateHUD();
+  }
+
+  function choose(choice){
+    // apply deltas
+    if(choice.good){
+      game.good += 1;
+    }else{
+      game.bad += 1;
+    }
+
+    game.time += (choice.delta?.time ?? 0);
+    game.stress += (choice.delta?.stress ?? 0);
+    game.points += (choice.delta?.points ?? 0);
+
+    game.stress = clamp(game.stress, 0, 5);
+    // Zeit darf unter 0, dann wird es am Ende Fail
+    game.points = clamp(game.points, -99, 999);
+
+    showStatus(choice.good ? "ok" : "bad", choice.feedback);
+
+    // lock buttons for a moment
+    Array.from(elChoices.querySelectorAll("button")).forEach(b => b.disabled = true);
+
+    setTimeout(() => {
+      game.sceneIndex += 1;
+      renderScene();
+    }, 850);
+  }
+
+  function renderEnd(title, text, success){
+    elSceneLabel.textContent = `Ende`;
+    elPlaceLabel.textContent = success ? "✅ Erfolg" : "❌ Misserfolg";
+    elSceneTitle.textContent = title;
+    elSceneText.textContent = text;
+
+    elChoices.innerHTML = "";
+
+    const btn = document.createElement("button");
+    btn.className = "choice";
+    btn.textContent = "Nochmal spielen";
+    btn.addEventListener("click", resetGame);
+    elChoices.appendChild(btn);
+
+    updateHUD();
+  }
+
+  function finalize(){
+    // Success rules:
+    // - stress < 5 already ensured
+    // - time >= 0 => you made it "on time enough"
+    // We'll be generous for A2:
+    // time >= 0 => success, else fail.
+    if(game.time >= 0){
+      game.ending = "✅ geschafft";
+      renderEnd(
+        "Du schaffst den Termin!",
+        `Super! Du kommst an und kannst ruhig sprechen.
+
+Deine Punkte: ${game.points}
+Stress: ${game.stress}/5
+Zeit übrig: ${game.time} min
+
+Mini-A2-Sätze zum Nachsprechen:
+- „Entschuldige bitte.“
+- „Ich bin unterwegs.“
+- „Ich komme gleich.“`,
+        true
+      );
+    }else{
+      game.ending = "❌ verpasst";
+      renderEnd(
+        "Du verpasst den Termin",
+        `Schade. Du kommst zu spät.
+
+Deine Punkte: ${game.points}
+Stress: ${game.stress}/5
+Zeit: ${game.time} min
+
+Tipp (A2):
+- „Entschuldigung, ich bin zu spät.“
+- „Es gab eine Baustelle.“
+- „Der Bus war zu spät.“`,
+        false
+      );
+    }
+  }
+
+  function resetGame(){
+    game.sceneIndex = 0;
+    game.time = 30;
+    game.stress = 0;
+    game.points = 0;
+    game.good = 0;
+    game.bad = 0;
+    game.ending = "offen";
+    renderScene();
+  }
+
+  restartBtn.addEventListener("click", resetGame);
+  skipBtn.addEventListener("click", () => {
+    game.sceneIndex = Math.min(game.sceneIndex + 1, scenes.length);
+    renderScene();
+  });
+
+  // init
+  resetGame();
+</script>
+</body>
+</html>
